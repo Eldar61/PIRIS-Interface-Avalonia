@@ -1,0 +1,99 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Styles.Resources>
+    <SolidColorBrush x:Key="PageBackgroundBrush">#F4F7FB</SolidColorBrush>
+    <SolidColorBrush x:Key="SidebarBrush">#0F172A</SolidColorBrush>
+    <SolidColorBrush x:Key="SidebarBorderBrush">#1E293B</SolidColorBrush>
+    <SolidColorBrush x:Key="PrimaryBrush">#2563EB</SolidColorBrush>
+    <SolidColorBrush x:Key="PrimaryBrushHover">#1D4ED8</SolidColorBrush>
+    <SolidColorBrush x:Key="DangerBrush">#DC2626</SolidColorBrush>
+    <SolidColorBrush x:Key="DangerBrushHover">#B91C1C</SolidColorBrush>
+    <SolidColorBrush x:Key="CardBrush">#FFFFFF</SolidColorBrush>
+    <SolidColorBrush x:Key="MutedBrush">#64748B</SolidColorBrush>
+    <SolidColorBrush x:Key="SoftBrush">#E2E8F0</SolidColorBrush>
+    <SolidColorBrush x:Key="SoftPanelBrush">#F8FAFC</SolidColorBrush>
+  </Styles.Resources>
+
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource PageBackgroundBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+  </Style>
+
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SoftBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="18" />
+    <Setter Property="Padding" Value="18" />
+  </Style>
+
+  <Style Selector="Border.card-elevated">
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+    <Setter Property="CornerRadius" Value="20" />
+    <Setter Property="Padding" Value="20" />
+    <Setter Property="BoxShadow" Value="0 14 34 0 #120F172A" />
+  </Style>
+
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="18,11" />
+  </Style>
+
+  <Style Selector="Button.primary:pointerover">
+    <Setter Property="Background" Value="{DynamicResource PrimaryBrushHover}" />
+  </Style>
+
+  <Style Selector="Button.danger">
+    <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="16,11" />
+  </Style>
+
+  <Style Selector="Button.danger:pointerover">
+    <Setter Property="Background" Value="{DynamicResource DangerBrushHover}" />
+  </Style>
+
+  <Style Selector="Button.ghost">
+    <Setter Property="Background" Value="{DynamicResource SoftPanelBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SoftBrush}" />
+    <Setter Property="Foreground" Value="#0F172A" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="16,11" />
+  </Style>
+
+  <Style Selector="ToggleButton.nav">
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="#CBD5E1" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="16,14" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="ToggleButton.nav:pointerover">
+    <Setter Property="Background" Value="#18243A" />
+    <Setter Property="Foreground" Value="White" />
+  </Style>
+
+  <Style Selector="ToggleButton.nav:checked">
+    <Setter Property="Background" Value="#1D4ED8" />
+    <Setter Property="Foreground" Value="White" />
+  </Style>
+
+  <Style Selector="ComboBox.filter">
+    <Setter Property="MinHeight" Value="40" />
+  </Style>
+
+  <Style Selector="TextBox.filter">
+    <Setter Property="MinHeight" Value="40" />
+  </Style>
+</Styles>

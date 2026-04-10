@@ -1,0 +1,108 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="AutoService.Client.Views.OrdersView"
+             x:Name="Root">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Classes="card-elevated" Margin="0,0,0,18">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+        <StackPanel>
+          <TextBlock Text="Заказы" FontSize="26" FontWeight="Bold" />
+          <TextBlock Text="Поиск заказов, изменение статуса, сортировка по дате и экспорт текущего списка в Excel."
+                     Classes="muted"
+                     TextWrapping="Wrap" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <TextBox Classes="filter"
+                   Width="250"
+                   Text="{Binding SearchText}"
+                   Watermark="Поиск по ФИО клиента" />
+          <ComboBox Classes="filter"
+                    Width="200"
+                    ItemsSource="{Binding StatusFilterOptions}"
+                    SelectedItem="{Binding SelectedStatus}" />
+          <ComboBox Classes="filter"
+                    Width="170"
+                    ItemsSource="{Binding DateSortOptions}"
+                    SelectedItem="{Binding SelectedDateSort}" />
+          <Button Classes="ghost" Content="Excel" Click="ExportOrders_Click" />
+          <Button Classes="primary" Content="＋ Создать заказ" Click="AddOrder_Click" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <ScrollViewer Grid.Row="1">
+      <ItemsControl ItemsSource="{Binding FilteredOrders}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Classes="card-elevated" Margin="0,0,0,14">
+              <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="16">
+                <StackPanel Spacing="6">
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <TextBlock Text="{Binding Number}" FontSize="22" FontWeight="Bold" />
+                    <Border Background="#E0F2FE" CornerRadius="12" Padding="12,5">
+                      <TextBlock Text="{Binding ClientName}" Foreground="#0369A1" FontWeight="SemiBold"/>
+                    </Border>
+                  </StackPanel>
+                  <TextBlock Text="{Binding CarDisplay}" />
+                  <StackPanel Orientation="Horizontal" Spacing="18">
+                    <TextBlock Text="{Binding CreatedAtLabel, StringFormat=Создан: {0}}" Classes="muted"/>
+                    <TextBlock Text="{Binding ScheduledForLabel, StringFormat=Дата выполнения: {0}}" Classes="muted"/>
+                  </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+                  <ComboBox Width="170"
+                            ItemsSource="{Binding #Root.DataContext.StatusOptions}"
+                            SelectedItem="{Binding Status}"
+                            SelectionChanged="OrderStatus_SelectionChanged" />
+                  <Button Classes="danger" Content="Удалить" Click="DeleteOrder_Click" />
+                </StackPanel>
+
+                <Border Grid.Row="1" Grid.ColumnSpan="2" Classes="card" Background="#F8FAFC">
+                  <StackPanel Spacing="10">
+                    <TextBlock Text="Состав заказа" FontSize="16" FontWeight="SemiBold" />
+                    <ItemsControl ItemsSource="{Binding Items}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <Grid ColumnDefinitions="2*,Auto,Auto" Margin="0,0,0,6">
+                            <TextBlock Text="{Binding ServiceName}" />
+                            <TextBlock Grid.Column="1" Text="{Binding Quantity, StringFormat=× {0}}" Margin="12,0,0,0" />
+                            <TextBlock Grid.Column="2" Text="{Binding LineTotalLabel}" FontWeight="SemiBold" Margin="12,0,0,0" />
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </Border>
+
+                <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*,Auto">
+                  <Border Background="#DCFCE7" CornerRadius="14" Padding="12,8">
+                    <TextBlock Text="{Binding Status}" Foreground="#166534" FontWeight="Bold"/>
+                  </Border>
+                  <TextBlock Grid.Column="2"
+                             Text="{Binding TotalLabel, StringFormat=Итог заказа: {0}}"
+                             FontSize="22"
+                             FontWeight="Bold"
+                             VerticalAlignment="Center"/>
+                </Grid>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+
+    <Border Grid.Row="2" Classes="card" Margin="0,16,0,0">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="{Binding TotalOrdersCount, StringFormat=Всего заказов: {0}}" />
+        <TextBlock Grid.Column="1"
+                   Text="{Binding DisplayedOrdersCount, StringFormat=Сейчас отображается: {0}}"
+                   FontWeight="SemiBold" />
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

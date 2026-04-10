@@ -1,0 +1,103 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="AutoService.Client.Views.EmployeesView"
+             x:Name="Root">
+  <Grid RowDefinitions="Auto,*">
+    <Border Classes="card-elevated" Margin="0,0,0,18">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+        <StackPanel>
+          <TextBlock Text="Сотрудники" FontSize="26" FontWeight="Bold" />
+          <TextBlock Text="Поиск по ФИО, специализации и статусу, редактирование карточек и просмотр расписания."
+                     Classes="muted"
+                     TextWrapping="Wrap" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <TextBox Classes="filter"
+                   Width="260"
+                   Text="{Binding SearchText}"
+                   Watermark="Поиск сотрудника" />
+          <ComboBox Classes="filter"
+                    Width="180"
+                    ItemsSource="{Binding StatusOptions}"
+                    SelectedItem="{Binding SelectedStatus}" />
+          <Button Classes="primary" Content="＋ Добавить сотрудника" Click="AddEmployee_Click" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <TabControl Grid.Row="1">
+      <TabItem Header="Карточки сотрудников">
+        <ScrollViewer Margin="0,18,0,0">
+          <ItemsControl ItemsSource="{Binding FilteredEmployees}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Classes="card-elevated" Margin="0,0,0,14">
+                  <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="16">
+                    <StackPanel Spacing="8">
+                      <TextBlock Text="{Binding FullName}" FontSize="22" FontWeight="Bold" />
+                      <StackPanel Orientation="Horizontal" Spacing="18">
+                        <TextBlock Text="{Binding Position}" />
+                        <TextBlock Text="{Binding Specialization}" Classes="muted" />
+                      </StackPanel>
+                      <StackPanel Orientation="Horizontal" Spacing="18">
+                        <TextBlock Text="{Binding Phone}" />
+                        <TextBlock Text="{Binding Email}" Classes="muted" />
+                      </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+                      <ComboBox Width="170"
+                                ItemsSource="{Binding #Root.DataContext.EmployeeStatusOptions}"
+                                SelectedItem="{Binding Status}"
+                                SelectionChanged="EmployeeStatus_SelectionChanged" />
+                      <Button Classes="ghost" Content="✎ Редактировать" Click="EditEmployee_Click" />
+                      <Button Classes="danger" Content="Удалить" Click="DeleteEmployee_Click" />
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Grid.ColumnSpan="2" Classes="card" Background="#F8FAFC">
+                      <StackPanel Spacing="10">
+                        <TextBlock Text="Краткое расписание" FontSize="16" FontWeight="SemiBold" />
+                        <ItemsControl ItemsSource="{Binding Schedule}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                              <Grid ColumnDefinitions="200,*" Margin="0,0,0,6">
+                                <TextBlock Text="{Binding DayName}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Column="1" Text="{Binding TimeRange}" />
+                              </Grid>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </StackPanel>
+                    </Border>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem Header="Расписание">
+        <Border Classes="card-elevated" Margin="0,18,0,0">
+          <DataGrid ItemsSource="{Binding ScheduleRows}"
+                    AutoGenerateColumns="False"
+                    IsReadOnly="True"
+                    GridLinesVisibility="Horizontal"
+                    MinHeight="420">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Сотрудник" Binding="{Binding EmployeeName}" Width="2*" />
+              <DataGridTextColumn Header="Должность" Binding="{Binding Position}" Width="2*" />
+              <DataGridTextColumn Header="День" Binding="{Binding DayName}" Width="*" />
+              <DataGridTextColumn Header="Время" Binding="{Binding TimeRange}" Width="*" />
+              <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="*" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </Border>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</UserControl>

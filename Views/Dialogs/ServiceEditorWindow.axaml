@@ -1,0 +1,58 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="AutoService.Client.Views.Dialogs.ServiceEditorWindow"
+        Width="760"
+        Height="620"
+        WindowStartupLocation="CenterOwner"
+        Title="Услуга">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="18">
+      <StackPanel>
+        <TextBlock Text="{Binding Title}" FontSize="28" FontWeight="Bold" />
+        <TextBlock Text="Заполните параметры услуги автосервиса."
+                   Classes="muted" />
+      </StackPanel>
+
+      <Border Classes="card-elevated">
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="16">
+          <StackPanel Grid.ColumnSpan="2">
+            <TextBlock Text="Название услуги" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Name}" Watermark="Например, Замена масла" />
+          </StackPanel>
+
+          <StackPanel Grid.Row="1">
+            <TextBlock Text="Категория" FontWeight="SemiBold" />
+            <ComboBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" />
+          </StackPanel>
+
+          <StackPanel Grid.Row="1" Grid.Column="1">
+            <TextBlock Text="Цена" FontWeight="SemiBold" />
+            <TextBox Text="{Binding PriceText}" Watermark="3500" />
+          </StackPanel>
+
+          <StackPanel Grid.Row="2" Grid.ColumnSpan="2">
+            <TextBlock Text="Длительность (мин)" FontWeight="SemiBold" />
+            <TextBox Text="{Binding DurationText}" Watermark="60" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border Classes="card-elevated">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Описание" FontWeight="SemiBold" />
+          <TextBox Text="{Binding Description}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="160" />
+        </StackPanel>
+      </Border>
+
+      <TextBlock Text="{Binding ValidationMessage}" Foreground="#B91C1C" TextWrapping="Wrap" />
+
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button Classes="ghost" Content="Отмена" Command="{Binding CancelCommand}" />
+        <Button Classes="primary" Content="Сохранить услугу" Command="{Binding SaveCommand}" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</Window>

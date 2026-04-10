@@ -1,0 +1,92 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="using:AutoService.Client.Views"
+        xmlns:vm="using:AutoService.Client.ViewModels"
+        mc:Ignorable="d"
+        x:Class="AutoService.Client.Views.MainWindow"
+        Width="1460"
+        Height="900"
+        MinWidth="1280"
+        MinHeight="760"
+        WindowStartupLocation="CenterScreen"
+        Title="AutoService">
+
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:ClientsViewModel">
+      <views:ClientsView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:ServicesViewModel">
+      <views:ServicesView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:OrdersViewModel">
+      <views:OrdersView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:EmployeesViewModel">
+      <views:EmployeesView />
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid ColumnDefinitions="260,*">
+    <Border Grid.Column="0"
+            Background="{DynamicResource SidebarBrush}"
+            BorderBrush="{DynamicResource SidebarBorderBrush}"
+            BorderThickness="0,0,1,0"
+            Padding="20">
+      <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <StackPanel Spacing="12">
+          <Border Width="58" Height="58" Background="#1D4ED8" CornerRadius="18">
+            <TextBlock Text="🚘"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontSize="26" />
+          </Border>
+
+          <StackPanel>
+            <TextBlock Text="AutoService" FontSize="26" FontWeight="Bold" Foreground="White"/>
+            <TextBlock Text="{Binding CurrentUser, StringFormat=Пользователь: {0}}" Foreground="#94A3B8"/>
+          </StackPanel>
+        </StackPanel>
+
+        <TextBlock Grid.Row="1"
+                   Margin="0,26,0,10"
+                   Text="РАЗДЕЛЫ"
+                   Foreground="#64748B"
+                   FontSize="12"
+                   FontWeight="Bold" />
+
+        <StackPanel Grid.Row="2" Spacing="8">
+          <ToggleButton Classes="nav" IsChecked="True" Checked="NavButton_Checked" Tag="Клиенты" Content="👤   Клиенты" />
+          <ToggleButton Classes="nav" Checked="NavButton_Checked" Tag="Услуги" Content="🛠   Услуги" />
+          <ToggleButton Classes="nav" Checked="NavButton_Checked" Tag="Заказы" Content="📦   Заказы" />
+          <ToggleButton Classes="nav" Checked="NavButton_Checked" Tag="Сотрудники" Content="👥   Сотрудники" />
+        </StackPanel>
+
+        <Border Grid.Row="3" Classes="card" Background="#13203A" BorderBrush="#22314F">
+          <StackPanel Spacing="12">
+            <TextBlock Text="Рабочая панель" Foreground="White" FontWeight="SemiBold"/>
+            <TextBlock Text="Клиентская часть работает на мок-данных и готова к следующему этапу интеграции с сервером."
+                       Foreground="#CBD5E1"
+                       TextWrapping="Wrap"/>
+            <Button Classes="danger" Content="Выйти из приложения" Command="{Binding ExitCommand}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Column="1" Margin="26" RowDefinitions="Auto,*">
+      <Border Classes="card-elevated" Margin="0,0,0,18">
+        <StackPanel>
+          <TextBlock Text="{Binding CurrentSectionTitle}" FontSize="30" FontWeight="Bold" />
+          <TextBlock Text="Управление данными автосервиса в едином интерфейсе."
+                     Classes="muted" />
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Row="1" Classes="card-elevated" Padding="0">
+        <ContentControl Content="{Binding CurrentSectionViewModel}" />
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

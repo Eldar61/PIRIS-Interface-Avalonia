@@ -1,0 +1,80 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="AutoService.Client.Views.LoginWindow"
+        Width="640"
+        Height="560"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Title="AutoService — Авторизация">
+
+  <Grid Margin="32">
+    <Border Classes="card-elevated"
+            Width="430"
+            Padding="34"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+      <StackPanel Spacing="18">
+        <Border Width="74"
+                Height="74"
+                CornerRadius="22"
+                Background="#1D4ED8"
+                HorizontalAlignment="Center">
+          <TextBlock Text="🚗"
+                     FontSize="30"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center" />
+        </Border>
+
+        <StackPanel Spacing="6">
+          <TextBlock Text="Вход в систему"
+                     FontSize="30"
+                     FontWeight="Bold"
+                     HorizontalAlignment="Center" />
+          <TextBlock Text="Введите логин и пароль или зарегистрируйте новую учётную запись."
+                     Classes="muted"
+                     TextWrapping="Wrap"
+                     TextAlignment="Center" />
+        </StackPanel>
+
+        <StackPanel Spacing="10">
+          <TextBlock Text="Логин" FontWeight="SemiBold"/>
+          <TextBox Text="{Binding Login}" Watermark="Введите логин" MinHeight="42"/>
+
+          <TextBlock Text="Пароль" FontWeight="SemiBold" Margin="0,10,0,0"/>
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBox x:Name="PasswordBox"
+                     Grid.Column="0"
+                     Text="{Binding Password}"
+                     PasswordChar="●"
+                     Watermark="Введите пароль"
+                     MinHeight="42"/>
+            <ToggleButton Grid.Column="1"
+                          Margin="10,0,0,0"
+                          Width="46"
+                          MinHeight="42"
+                          IsChecked="{Binding #PasswordBox.RevealPassword}">
+              <TextBlock Text="👁" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </ToggleButton>
+          </Grid>
+        </StackPanel>
+
+        <Border Background="#EFF6FF"
+                BorderBrush="#BFDBFE"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="14"
+                IsVisible="{Binding HasStatusMessage}">
+          <TextBlock Text="{Binding StatusMessage}" Foreground="{Binding StatusBrush}" TextWrapping="Wrap"/>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+          <Button Classes="primary" Content="Войти" Width="160" Command="{Binding LoginCommand}" />
+          <Button Classes="ghost" Content="Регистрация" Width="160" Command="{Binding RegisterCommand}" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

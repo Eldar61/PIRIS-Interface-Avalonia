@@ -1,0 +1,96 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="AutoService.Client.Views.Dialogs.EmployeeEditorWindow"
+        Width="920"
+        Height="780"
+        MinWidth="840"
+        MinHeight="680"
+        WindowStartupLocation="CenterOwner"
+        Title="Сотрудник">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="18">
+      <StackPanel>
+        <TextBlock Text="{Binding Title}" FontSize="28" FontWeight="Bold" />
+        <TextBlock Text="Заполните личные данные сотрудника и его расписание."
+                   Classes="muted" />
+      </StackPanel>
+
+      <Border Classes="card-elevated">
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="16">
+          <StackPanel Grid.ColumnSpan="2">
+            <TextBlock Text="ФИО" FontWeight="SemiBold" />
+            <TextBox Text="{Binding FullName}" Watermark="Фамилия Имя Отчество" />
+          </StackPanel>
+
+          <StackPanel Grid.Row="1">
+            <TextBlock Text="Должность" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Position}" Watermark="Автомеханик" />
+          </StackPanel>
+
+          <StackPanel Grid.Row="1" Grid.Column="1">
+            <TextBlock Text="Специализация" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Specialization}" Watermark="Электрика / ТО / диагностика" />
+          </StackPanel>
+
+          <StackPanel Grid.Row="2">
+            <TextBlock Text="Телефон" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Phone}" Watermark="+7 (999) 000-00-00" />
+          </StackPanel>
+
+          <StackPanel Grid.Row="2" Grid.Column="1">
+            <TextBlock Text="Статус" FontWeight="SemiBold" />
+            <ComboBox ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding SelectedStatus}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border Classes="card-elevated">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Почта" FontWeight="SemiBold" />
+          <TextBox Text="{Binding Email}" Watermark="employee@autoservice.local" />
+        </StackPanel>
+      </Border>
+
+      <TextBlock Text="Расписание" FontSize="20" FontWeight="Bold" />
+
+      <ItemsControl ItemsSource="{Binding Schedule}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Classes="card-elevated" Margin="0,0,0,10">
+              <Grid ColumnDefinitions="190,120,120,Auto" ColumnSpacing="14">
+                <StackPanel>
+                  <TextBlock Text="День" FontWeight="SemiBold" />
+                  <TextBox Text="{Binding DayName}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                  <TextBlock Text="Начало" FontWeight="SemiBold" />
+                  <TextBox Text="{Binding StartTime}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                  <TextBlock Text="Конец" FontWeight="SemiBold" />
+                  <TextBox Text="{Binding EndTime}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" VerticalAlignment="Bottom">
+                  <CheckBox Content="Выходной" IsChecked="{Binding IsDayOff}" />
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <TextBlock Text="{Binding ValidationMessage}" Foreground="#B91C1C" TextWrapping="Wrap" />
+
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button Classes="ghost" Content="Отмена" Command="{Binding CancelCommand}" />
+        <Button Classes="primary" Content="Сохранить сотрудника" Command="{Binding SaveCommand}" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</Window>

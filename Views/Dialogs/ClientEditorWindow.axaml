@@ -1,0 +1,85 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="AutoService.Client.Views.Dialogs.ClientEditorWindow"
+        Width="900"
+        Height="760"
+        MinWidth="820"
+        MinHeight="640"
+        WindowStartupLocation="CenterOwner"
+        Title="Клиент">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="18">
+      <StackPanel>
+        <TextBlock Text="{Binding Title}" FontSize="28" FontWeight="Bold" />
+        <TextBlock Text="Введите основные данные клиента и список его автомобилей."
+                   Classes="muted" />
+      </StackPanel>
+
+      <Border Classes="card-elevated">
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="16">
+          <StackPanel>
+            <TextBlock Text="ФИО" FontWeight="SemiBold" />
+            <TextBox Text="{Binding FullName}" Watermark="Фамилия Имя Отчество" />
+          </StackPanel>
+
+          <StackPanel Grid.Column="1">
+            <TextBlock Text="Телефон" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Phone}" Watermark="+7 (999) 000-00-00" />
+          </StackPanel>
+
+          <StackPanel Grid.Row="1" Grid.ColumnSpan="2">
+            <TextBlock Text="Почта" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Email}" Watermark="mail@example.com" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+        <TextBlock Text="Автомобили клиента" FontSize="20" FontWeight="Bold" />
+        <Button Grid.Column="1" Classes="primary" Content="＋ Добавить автомобиль" Command="{Binding AddCarCommand}" />
+      </Grid>
+
+      <ItemsControl ItemsSource="{Binding Cars}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Classes="card-elevated" Margin="0,0,0,12">
+              <Grid ColumnDefinitions="*,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14">
+                <StackPanel>
+                  <TextBlock Text="Марка" FontWeight="SemiBold" />
+                  <TextBox Text="{Binding Brand}" Watermark="Например, Kia" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                  <TextBlock Text="Модель" FontWeight="SemiBold" />
+                  <TextBox Text="{Binding Model}" Watermark="Например, Rio" />
+                </StackPanel>
+
+                <Button Grid.Column="2" Classes="danger" Content="Удалить" Click="RemoveCar_Click" />
+
+                <StackPanel Grid.Row="1">
+                  <TextBlock Text="Гос. номер" FontWeight="SemiBold" />
+                  <TextBox Text="{Binding PlateNumber}" Watermark="А123АА77" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="1">
+                  <TextBlock Text="Год" FontWeight="SemiBold" />
+                  <TextBox Text="{Binding YearText}" Watermark="2022" />
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <TextBlock Text="{Binding ValidationMessage}" Foreground="#B91C1C" TextWrapping="Wrap" />
+
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button Classes="ghost" Content="Отмена" Command="{Binding CancelCommand}" />
+        <Button Classes="primary" Content="Сохранить клиента" Command="{Binding SaveCommand}" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</Window>
