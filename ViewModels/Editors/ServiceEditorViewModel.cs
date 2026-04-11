@@ -22,7 +22,7 @@ public sealed class ServiceEditorViewModel : ViewModelBase
         _durationText = source?.DurationMinutes.ToString() ?? "60";
         _description = source?.Description ?? string.Empty;
 
-        Categories = new[] { "Диагностика", "ТО", "Электрика", "Шиномонтаж", "Кузовной ремонт" };
+        Categories = new[] { "Диагностика", "Ремонт", "ТО", "Электрика", "Шиномонтаж", "Кузовной ремонт" };
         SaveCommand = new RelayCommand(Save);
         CancelCommand = new RelayCommand(() => CloseRequested?.Invoke(this, false));
     }

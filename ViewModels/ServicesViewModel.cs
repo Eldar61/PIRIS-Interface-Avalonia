@@ -16,6 +16,7 @@ public sealed class ServicesViewModel : ViewModelBase
         Categories = new[]
         {
             "Все категории",
+            "Ремонт",
             "Диагностика",
             "ТО",
             "Электрика",
